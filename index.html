@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Black Russia — Гайд по заработку</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0b0e14;
+            color: #e8edf5;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #141a24;
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            border: 1px solid #2a3344;
+        }
+
+        /* —— шапка —— */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.2rem;
+            border-bottom: 2px solid #2a3344;
+            padding-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f5c842, #e09d1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 0.4rem;
+            background: #1e2838;
+            padding: 0.3rem;
+            border-radius: 40px;
+            border: 1px solid #2f3b50;
+        }
+
+        .lang-toggle button {
+            background: transparent;
+            border: none;
+            color: #8899b4;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-toggle button.active {
+            background: #f5c842;
+            color: #0b0e14;
+            box-shadow: 0 4px 14px rgba(245, 200, 66, 0.25);
+        }
+
+        .lang-toggle button:hover:not(.active) {
+            color: #d0ddea;
+        }
+
+        /* —— контент —— */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #f5c842;
+            border-left: 5px solid #f5c842;
+            padding-left: 1rem;
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.6rem 0 0.6rem 0;
+            color: #d0ddea;
+        }
+
+        .section p,
+        .section li {
+            color: #bcc9e0;
+            margin-bottom: 0.5rem;
+        }
+
+        .section ul,
+        .section ol {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0 1rem 0;
+        }
+
+        .section li {
+            margin-bottom: 0.3rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: #1e2838;
+            border-radius: 16px;
+            padding: 1.2rem 1.2rem 1.5rem;
+            border: 1px solid #2f3b50;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #f5c842;
+            transform: translateY(-3px);
+        }
+
+        .card .emoji-big {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .card .title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #e8edf5;
+        }
+
+        .card .sub {
+            font-size: 0.9rem;
+            color: #8899b4;
+        }
+
+        .card .income {
+            margin-top: 0.6rem;
+            background: #0b0e14;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #f5c842;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #2a3344;
+            color: #bcc9e0;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-right: 0.3rem;
+        }
+
+        .promo-box {
+            background: #1e2838;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+            border-left: 5px solid #f5c842;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #f5c842;
+            word-break: break-word;
+        }
+
+        .promo-box span {
+            color: #bcc9e0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .footnote {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2a3344;
+            font-size: 0.9rem;
+            color: #6a7b94;
+            text-align: center;
+        }
+
+        /* —— переключатель контента —— */
+        .lang-content {
+            display: block;
+        }
+        .lang-content.en {
+            display: none;
+        }
+
+        body.lang-en .lang-content.ru {
+            display: none;
+        }
+        body.lang-en .lang-content.en {
+            display: block;
+        }
+
+        /* —— адаптив —— */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .lang-toggle {
+                align-self: flex-start;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+
+        <!-- ====== ШАПКА ====== -->
+        <div class="header">
+            <h1>🚛 Black Russia</h1>
+            <div class="lang-toggle">
+                <button class="active" data-lang="ru">🇷🇺 Русский</button>
+                <button data-lang="en">🇬🇧 English</button>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!--                   RUSSIAN CONTENT                              -->
+        <!-- ============================================================ -->
+        <div class="lang-content ru">
+
+            <div class="section">
+                <h2>🔰 Как устроен заработок в BR</h2>
+                <p>В Black Russia деньги не падают с неба — они даются через цепочку: <strong>уровень → документы → навык → скорость</strong>[reference:2]. Сначала вы качаете уровень, открываете лицензии и прокачиваете навыки — <strong>после этого доход резко растёт</strong>[reference:3].</p>
+                <ul>
+                    <li><strong>Уровень персонажа</strong> — открывает доступ к новым работам[reference:4].</li>
+                    <li><strong>Документы</strong> (права, медкарта) — обязательны для многих профессий[reference:5].</li>
+                    <li><strong>Навык профессии</strong> — растёт с каждым рабочим днём и увеличивает заработок[reference:6].</li>
+                    <li><strong>Скорость выполнения</strong> — напрямую влияет на доход в час[reference:7].</li>
+                </ul>
+                <p>Основные источники дохода: <strong>работы, квесты, продажа лута, организации, бизнес</strong>[reference:8].</p>
+            </div>
+
+            <div class="section">
+                <h2>⚡ Быстрый старт: уровни 1–3</h2>
+                <p><strong>1.</strong> Не пропускайте туториал — он даёт ~2000 ₽ и знакомит с механиками[reference:9].</p>
+                <p><strong>2.</strong> Сразу после обучения отправляйтесь на <strong>шахту, завод или ферму</strong> — это работы 1-го уровня[reference:10][reference:11].</p>
+                <p><strong>3.</strong> Введите промокод <code>#raid</code> через команду <code>/promocode</code> — через час получите бонусы (VIP, машину)[reference:12].</p>
+                <p><strong>4.</strong> Купите телефон, SIM-карту, аптечку и одежду — за это дают опыт и деньги[reference:13].</p>
+                <p><strong>5.</strong> Получите <strong>водительские права категории B</strong> в автошколе[reference:14].</p>
+                <p><strong>6.</strong> Откройте <strong>Black Pass</strong> (меню со звездочкой) — выполняйте ежедневные задания за опыт и валюту[reference:15].</p>
+                <p><strong>7.</strong> Получите <strong>медкарту</strong> (около 5000 ₽) — она нужна для армии и многих работ[reference:16].</p>
+            </div>
+
+            <div class="section">
+                <h2>📈 Работы по уровням</h2>
+
+                <h3>🟢 Уровень 1 — Ферма / Шахта / Завод</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="emoji-big">🌾</span>
+                        <div class="title">Ферма</div>
+                        <div class="sub">4 вида работ, рекомендовано попробовать все[reference:17]</div>
+                        <div class="income">~2000 ₽ за выезд</div>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">⛏️</span>
+                        <div class="title">Шахта</div>
+                        <div class="sub">добыча руды → материалы в кузнице[reference:18]</div>
+                        <div class="income">низкая, стабильная</div>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">🏭</span>
+                        <div class="title">Завод</div>
+                        <div class="sub">переработка сырья в детали и стройматериалы[reference:19]</div>
+                        <div class="income">низкая + рост навыка</div>
+                    </div>
+                </div>
+                <p>💡 <strong>Совет:</strong> на ферме садитесь за комбайн — за один выезд можно получить ~2000 ₽[reference:20]. При быстрой работе на пасеке — до 7500–10 000 ₽[reference:21].</p>
+
+                <h3>🟡 Уровень 2 — Автобусные перевозки</h3>
+                <p>С правами категории D. Самый выгодный маршрут — <strong>Арзамас №2</strong>: ~8800 ₽ за 10–15 минут[reference:22]. Главное — соблюдайте ПДД, иначе штрафы съедят прибыль.</p>
+
+                <h3>🟡 Уровень 3 — Кладоискатель</h3>
+                <p>Нужны металлоискатель и лопата. Заказ Степаныча приносит <strong>до 30 000 ₽</strong> + редкие материалы на продажу[reference:23]. Уложитесь в 30 минут и не попадитесь на бомбы в мини-игре.</p>
+
+                <h3>🟠 Уровень 5 — Газовщик</h3>
+                <p>Права категории B (или C для профи). <strong>6000–9000 ₽ за заказ</strong>, сумма растёт с каждым выездом[reference:24]. Арендуйте «буханку», чините станции и участвуйте в мини-игре.</p>
+
+                <h3>🟠 Уровень 8 — Строитель</h3>
+                <p>Требуется минимум 10 законопослушности. За смену — <strong>до 40 000 ₽ с премией</strong>[reference:25]. Работа включает таскание мешков, прокладку труб и другие задачи.</p>
+
+                <h3>🔴 Уровень 10 — Дальнобойщик</h3>
+                <p>Одна из самых доходных профессий. <strong>30–50 тысяч за рейс</strong>, при стабильной работе — <strong>до 250 000 ₽ в час</strong>[reference:26]. Нужны медкарта и права категории C.</p>
+
+                <h3>🔴 Уровень 15 — Инкассатор</h3>
+                <p>Парная работа: один за рулём, второй забирает деньги из банкоматов. Старт <strong>от 30 000 ₽</strong> за короткие заказы[reference:27]. Требуются права B, лицензия на оружие и высокая законопослушность.</p>
+
+                <h3>🔴 Уровень 18+ — Водолаз</h3>
+                <p>На текущий момент <strong>самая прибыльная работа в игре</strong>. С арендованной лодкой и костюмом вы ныряете за ценными предметами[reference:28].</p>
+            </div>
+
+            <div class="section">
+                <h2>🎖️ Армия — лучший фарм на ранних уровнях</h2>
+                <p>После получения медкарты устройтесь в армию. Спите в казарме (чтобы не кикало за АФК) и выполняйте армейские задания[reference:29]. На звании <strong>ефрейтор</strong> открываются два квеста:</p>
+                <ul>
+                    <li><strong>«Армейский барон»</strong> — 20 000 ₽</li>
+                    <li><strong>«Армейский барыга»</strong> — 20 000 ₽</li>
+                </ul>
+                <p>Их можно выполнять <strong>раз в 30 минут</strong> — это лучшая фарм-механика на ранних уровнях[reference:30].</p>
+            </div>
+
+            <div class="section">
+                <h2>💎 Пассивный и полупассивный доход</h2>
+                <ul>
+                    <li><strong>Бизнес / компании</strong> — при капитале от 5+ млн ₽[reference:31].</li>
+                    <li><strong>Продажа лута</strong> — клады, водолаз, ивенты[reference:32].</li>
+                    <li><strong>Организации</strong> — зарплата + внутренние задания с 3–4 уровня[reference:33].</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🎁 Промокоды (июнь 2026)</h2>
+                <p>В Black Russia действует <strong>более 50 промокодов</strong> — они дают элитные машины, VIP-статусы и валюту[reference:34]. Активируйте через меню «Промокод»[reference:35]. <strong>Коды одноразовые</strong>, многие имеют ограниченный срок — вводите сразу[reference:36].</p>
+                <div class="promo-box">
+                    #HTDSL — BMW M5 F90<br />
+                    #PSHRB — Porsche 911 Carrera S<br />
+                    #MDVR — Bentley Mulliner Bacalar<br />
+                    #KNBT — Bugatti La Noire + VIP Gold 3 ч<br />
+                    #NYBR25 — Bugatti Divo + VIP Gold 1 ч<br />
+                    #SFVM — Dodge Viper GTC + 30 000 ₽ + VIP Plat 1 ч<br />
+                    <span style="color:#6a7b94; font-family:'Segoe UI',system-ui;">… и ещё 40+ кодов[reference:37]</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Ошибки новичков</h2>
+                <ul>
+                    <li><strong>Не гонитесь за дорогими покупками</strong> в первые дни. Сначала накопите подушку, закройте лицензии[reference:38].</li>
+                    <li><strong>Не нарушайте ПДД</strong> — штрафы могут съесть всю прибыль[reference:39].</li>
+                    <li><strong>Не пропускайте обучение</strong> — оно даёт бесплатный опыт и деньги[reference:40].</li>
+                    <li><strong>Не игнорируйте Black Pass</strong> — ежедневные задания дают стабильный доход и опыт[reference:41].</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>❓ Часто задаваемые вопросы</h2>
+                <p><strong>Где новичку зарабатывать на старте?</strong><br />Самый стабильный доход — армия (ефрейтор)[reference:42]. Также ферма или поиск кладов[reference:43].</p>
+                <p><strong>Какая работа самая прибыльная?</strong><br />Водолаз (18+)[reference:44], дальнобойщик (10+)[reference:45] и инкассатор (15+)[reference:46].</p>
+                <p><strong>Как быстро прокачаться?</strong><br />Выполняйте Black Pass, армейские квесты и не пропускайте ни одного задания[reference:47].</p>
+            </div>
+
+            <div class="footnote">
+                Гайд составлен по материалам YouTube, официальной справки Black Russia и игровых порталов (обновлено июнь 2026)
+            </div>
+
+        </div><!-- /ru -->
+
+
+        <!-- ============================================================ -->
+        <!--                   ENGLISH CONTENT                             -->
+        <!-- ============================================================ -->
+        <div class="lang-content en">
+
+            <div class="section">
+                <h2>🔰 How Earning Works in BR</h2>
+                <p>In Black Russia, money doesn't fall from the sky — it comes through a chain: <strong>level → documents → skill → speed</strong>[reference:48]. You first raise your level, unlock licenses, and improve your skills — <strong>after that, your income jumps significantly</strong>[reference:49].</p>
+                <ul>
+                    <li><strong>Character level</strong> — unlocks access to new jobs[reference:50].</li>
+                    <li><strong>Documents</strong> (license, medical card) — required for many professions[reference:51].</li>
+                    <li><strong>Profession skill</strong> — grows with each workday and increases earnings[reference:52].</li>
+                    <li><strong>Speed</strong> — directly affects your hourly income[reference:53].</li>
+                </ul>
+                <p>Main income sources: <strong>jobs, quests, loot sales, organizations, business</strong>[reference:54].</p>
+            </div>
+
+            <div class="section">
+                <h2>⚡ Quick Start: Levels 1–3</h2>
+                <p><strong>1.</strong> Don't skip the tutorial — it gives ~2000 ₽ and teaches the basics[reference:55].</p>
+                <p><strong>2.</strong> Right after the tutorial, head to the <strong>mine, factory, or farm</strong> — these are level-1 jobs[reference:56][reference:57].</p>
+                <p><strong>3.</strong> Enter the promo code <code>#raid</code> via <code>/promocode</code> — you'll get bonuses (VIP, car) in an hour[reference:58].</p>
+                <p><strong>4.</strong> Buy a phone, SIM card, medkit, and clothes — you'll get XP and money for these[reference:59].</p>
+                <p><strong>5.</strong> Get a <strong>category B driver's license</strong> at the driving school[reference:60].</p>
+                <p><strong>6.</strong> Open the <strong>Black Pass</strong> (star icon menu) — complete daily tasks for XP and currency[reference:61].</p>
+                <p><strong>7.</strong> Get a <strong>medical card</strong> (~5000 ₽) — needed for the army and many jobs[reference:62].</p>
+            </div>
+
+            <div class="section">
+                <h2>📈 Jobs by Level</h2>
+
+                <h3>🟢 Level 1 — Farm / Mine / Factory</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="emoji-big">🌾</span>
+                        <div class="title">Farm</div>
+                        <div class="sub">4 types of work — try them all[reference:63]</div>
+                        <div class="income">~2000 ₽ per run</div>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">⛏️</span>
+                        <div class="title">Mine</div>
+                        <div class="sub">ore extraction → materials at the forge[reference:64]</div>
+                        <div class="income">low but steady</div>
+                    </div>
+                    <div class="card">
+                        <span class="emoji-big">🏭</span>
+                        <div class="title">Factory</div>
+                        <div class="sub">raw materials → components &amp; construction[reference:65]</div>
+                        <div class="income">low + skill growth</div>
+                    </div>
+                </div>
+                <p>💡 <strong>Tip:</strong> on the farm, get on the combine — ~2000 ₽ per run[reference:66]. With fast work at the apiary — up to 7500–10 000 ₽[reference:67].</p>
+
+                <h3>🟡 Level 2 — Bus Driver</h3>
+                <p>With category D license. Best route: <strong>Arzamas No.2</strong> — ~8800 ₽ per 10–15 min[reference:68]. Follow traffic rules — fines can eat your profit.</p>
+
+                <h3>🟡 Level 3 — Treasure Hunter</h3>
+                <p>Need a metal detector and a shovel. Stepanich's quest gives <strong>up to 30 000 ₽</strong> + rare materials to sell[reference:69]. Finish within 30 min and avoid bombs in the minigame.</p>
+
+                <h3>🟠 Level 5 — Gas Worker</h3>
+                <p>Category B license (or C for pros). <strong>6000–9000 ₽ per order</strong>, grows with each trip[reference:70]. Rent a van, repair stations, and play the minigame.</p>
+
+                <h3>🟠 Level 8 — Construction Worker</h3>
+                <p>Requires at least 10 lawfulness. Per shift — <strong>up to 40 000 ₽ with bonus</strong>[reference:71]. Carrying bags, laying pipes, etc.</p>
+
+                <h3>🔴 Level 10 — Trucker</h3>
+                <p>One of the most profitable jobs. <strong>30–50k per trip</strong>, with steady work — <strong>up to 250 000 ₽ per hour</strong>[reference:72]. Need medical card and category C license.</p>
+
+                <h3>🔴 Level 15 — Cash Collector</h3>
+                <p>Pair work: one drives, the other collects from ATMs. Starts <strong>from 30 000 ₽</strong> for short orders[reference:73]. Requires B license, weapon license, and high lawfulness.</p>
+
+                <h3>🔴 Level 18+ — Diver</h3>
+                <p>Currently the <strong>most profitable job in the game</strong>. With a rented boat and suit, you dive for valuable items[reference:74].</p>
+            </div>
+
+            <div class="section">
+                <h2>🎖️ Army — Best Early-Game Farm</h2>
+                <p>After getting your medical card, join the army. Sleep in the barracks (to avoid AFK kick) and complete army tasks[reference:75]. At the rank of <strong>Corporal</strong>, two quests unlock:</p>
+                <ul>
+                    <li><strong>"Army Baron"</strong> — 20 000 ₽</li>
+                    <li><strong>"Army Trader"</strong> — 20 000 ₽</li>
+                </ul>
+                <p>They can be done <strong>every 30 minutes</strong> — the best early-game farming mechanic[reference:76].</p>
+            </div>
+
+            <div class="section">
+                <h2>💎 Passive &amp; Semi-Passive Income</h2>
+                <ul>
+                    <li><strong>Business / companies</strong> — from 5+ million ₽ capital[reference:77].</li>
+                    <li><strong>Loot sales</strong> — treasures, diving, events[reference:78].</li>
+                    <li><strong>Organizations</strong> — salary + internal tasks from level 3–4[reference:79].</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🎁 Promo Codes (June 2026)</h2>
+                <p>Black Russia has <strong>over 50 promo codes</strong> — they give elite cars, VIP status, and currency[reference:80]. Activate via the "Promo Code" menu[reference:81]. <strong>Codes are one-time use</strong>, many have limited duration — activate them immediately[reference:82].</p>
+                <div class="promo-box">
+                    #HTDSL — BMW M5 F90<br />
+                    #PSHRB — Porsche 911 Carrera S<br />
+                    #MDVR — Bentley Mulliner Bacalar<br />
+                    #KNBT — Bugatti La Noire + VIP Gold 3h<br />
+                    #NYBR25 — Bugatti Divo + VIP Gold 1h<br />
+                    #SFVM — Dodge Viper GTC + 30 000 ₽ + VIP Plat 1h<br />
+                    <span style="color:#6a7b94; font-family:'Segoe UI',system-ui;">… and 40+ more codes[reference:83]</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Beginner Mistakes</h2>
+                <ul>
+                    <li><strong>Don't chase expensive purchases</strong> in the first days. Save a cushion first, unlock licenses[reference:84].</li>
+                    <li><strong>Don't break traffic rules</strong> — fines can eat all your profit[reference:85].</li>
+                    <li><strong>Don't skip the tutorial</strong> — it gives free XP and money[reference:86].</li>
+                    <li><strong>Don't ignore Black Pass</strong> — daily tasks give steady income and XP[reference:87].</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>❓ FAQ</h2>
+                <p><strong>Where should a beginner earn money?</strong><br />Most stable income — army (Corporal)[reference:88]. Also farm or treasure hunting[reference:89].</p>
+                <p><strong>What's the most profitable job?</strong><br />Diver (18+)[reference:90], Trucker (10+)[reference:91], and Cash Collector (15+)[reference:92].</p>
+                <p><strong>How to level up fast?</strong><br />Complete Black Pass, army quests, and never skip any task[reference:93].</p>
+            </div>
+
+            <div class="footnote">
+                Guide compiled from YouTube, official Black Russia help center, and gaming portals (updated June 2026)
+            </div>
+
+        </div><!-- /en -->
+
+    </div><!-- /container -->
+
+
+    <!-- ====== JS ====== -->
+    <script>
+        (function () {
+            const container = document.getElementById('app');
+            const buttons = document.querySelectorAll('.lang-toggle button');
+
+            // Функция переключения языка
+            function setLang(lang) {
+                // Убираем класс lang-en у body, если он есть
+                document.body.classList.remove('lang-en');
+                // Если выбран английский — добавляем класс
+                if (lang === 'en') {
+                    document.body.classList.add('lang-en');
+                }
+
+                // Обновляем активную кнопку
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.lang === lang) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                // Сохраняем в localStorage
+                try {
+                    localStorage.setItem('br-lang', lang);
+                } catch (_) { /* ignore */ }
+            }
+
+            // Обработчики кликов
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const lang = this.dataset.lang;
+                    setLang(lang);
+                });
+            });
+
+            // Восстанавливаем сохранённый язык
+            let saved = null;
+            try {
+                saved = localStorage.getItem('br-lang');
+            } catch (_) { /* ignore */ }
+            if (saved === 'en' || saved === 'ru') {
+                setLang(saved);
+            } else {
+                // По умолчанию русский (уже активен)
+                // но на всякий случай синхронизируем
+                setLang('ru');
+            }
+        })();
+    </script>
+
+</body>
+</html>
